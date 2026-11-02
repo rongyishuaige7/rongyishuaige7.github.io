@@ -2,7 +2,7 @@
 .header-sentinel{position:absolute;top:40px;left:0;width:1px;height:1px;pointer-events:none}
 .reveal{transition-duration:.55s}
 /* Hero previews play once per hover, focus or intro pass instead of idling in a loop. */
-.project-entry:is(:hover,:focus-visible,.is-preview) .drive-face::after{animation:shine .9s cubic-bezier(.4,0,.2,1) both}
+.project-entry:is(:hover,:focus-visible,.is-preview) .desk-shine{animation:deskShine .85s cubic-bezier(.25,1,.5,1)}
 [data-loop="paused"],[data-loop="paused"] *,[data-loop="paused"]::before,[data-loop="paused"]::after,[data-loop="paused"] *::before,[data-loop="paused"] *::after{animation-play-state:paused!important}
 .hw-grid[data-filtered] .hw-item{transition:none}
 .hw-grid{overflow-anchor:none}
@@ -40,13 +40,16 @@
 @keyframes flowOut{0%,23%{opacity:0;left:0}24%{opacity:1;left:0}32%{opacity:1;left:calc(100% - 10px)}33%,100%{opacity:0;left:calc(100% - 10px)}}
 @keyframes flowBack{0%,40%{opacity:0;right:0}41%{opacity:1;right:0}49%{opacity:1;right:calc(100% - 10px)}50%,100%{opacity:0;right:calc(100% - 10px)}}
 @keyframes shotTimer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* The band starts left of the drive face and ends right of it, so it is clipped away at both ends. */
+@keyframes deskShine{from{transform:translateX(0)}to{transform:translateX(300px)}}
 @keyframes readingProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-delay:0s!important}
   .scroll-progress{display:none}
   .hero-enter{animation:none!important;opacity:1;transform:none}
-  .project-entry,.entry-copy h2>span,.entry-shot img{transition:none;transform:none!important}
-  .drive-face::after,.yipan-flow *{animation:none!important}
+  /* Desk previews keep their light and colour changes but no longer move: lift, pan and fan stay put. */
+  .entry-card,.entry-arrow,.desk-lift,.desk-contact,.desk-shot,.deck-photo{transition:none;transform:none!important}
+  .desk-shine,.yipan-flow *{animation:none!important}
 }
 
 /* Theme swap: the incoming palette opens from the switch, as if daylight crossed the page. */

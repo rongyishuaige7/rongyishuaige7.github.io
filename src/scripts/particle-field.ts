@@ -5,7 +5,7 @@ type RGB = [number, number, number];
 type StickyBounds = { start: number; end: number; top: number };
 type ProtectedRect = { x: number; y: number; width: number; height: number; sticky?: StickyBounds; offset?: number };
 const PROTECT = [
-  "h1", "h2", "h3", "p", "dl", ".tags", ".project-links", ".entry-copy", ".entry-caption", ".entry-visual",
+  "h1", "h2", "h3", "p", "dl", ".tags", ".project-links", ".desk-title", ".entry-card", ".entry-visual",
   "img", "figure", "figcaption", ".pcb-strip", ".hw-filters", ".hw-evidence", ".hw-stack", ".hw-top", ".signal-panel", "time", ".tl-tags", ".tl-arrow", ".hw-more", "summary", ".button", ".text-link", ".status", ".signal-chip"
 ].map(selector => `main ${selector}`).join(",");
 

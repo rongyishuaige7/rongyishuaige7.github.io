@@ -13,6 +13,7 @@
     "test:particles": "node scripts/check-particles.mjs",
     "check": "astro check",
     "build": "astro build",
+    "og:card": "astro build && node scripts/make-og-card.mjs",
     "preview": "astro preview",
     "build:refresh": "npm run status && astro build"
   },

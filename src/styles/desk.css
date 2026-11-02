@@ -1,0 +1,147 @@
+/* Isometric studio desk: the hero draws the same three objects as the profile README banner
+   (rongyishuaige7/scripts/render-svg.py) on one desk panel. Top faces catch the light, left faces
+   sit in half shade and right faces in shade, so each object reads as a solid on the desk. */
+:root {
+  --desk-a: #111722; --desk-b: #0b1018; --desk-c: #121117; --desk-stroke: #303846; --desk-shadow: 0 30px 80px rgba(0,0,0,.32);
+  --desk-grid: #526171; --desk-grid-opacity: .5; --desk-card-a: rgba(16,23,34,.92); --desk-card-b: rgba(16,23,34,.72);
+  --desk-pool: .3; --desk-contact: .45; --desk-shine: rgba(255,255,255,.16);
+  --drive-side: #151a21; --drive-end: #0b0e13; --drive-edge: #3a414c;
+  --metal-top: #c9d0d9; --metal-side: #8a939f; --metal-end: #6b7480; --metal-edge: #5a626d; --metal-hole: #12161c;
+  --mat-top: #3a4250; --mat-left: #1d232c; --mat-right: #141920; --mat-edge: #414b5b; --bezel: #0b0f15;
+  --pcb-top: #0e2a20; --pcb-side: #0a1c16; --pcb-end: #06120e; --pcb-edge: #1d4a39; --pad: #c9a24a;
+  --led-red: #ff6369; --led-red-off: #3a1a1d; --led-amber: #ffc53d; --led-amber-off: #3a2f14; --led-green: #46d89c; --led-green-off: #183a2e;
+}
+/* Daylight keeps the solids: paper desk, pale aluminium, the same dark bezel and green board. */
+:root[data-theme="light"] {
+  --desk-a: #ffffff; --desk-b: #f7f8fa; --desk-c: #f6f7fb; --desk-stroke: #cbd2dc; --desk-shadow: 0 24px 60px rgba(24,32,42,.1);
+  --desk-grid: #8795a3; --desk-grid-opacity: .42; --desk-card-a: rgba(255,255,255,.92); --desk-card-b: rgba(255,255,255,.76);
+  --desk-pool: .18; --desk-contact: .16; --desk-shine: rgba(240,138,44,.2);
+  --drive-side: #dfe4eb; --drive-end: #c9d1dc; --drive-edge: #b9c2cd;
+  --metal-top: #e3e8ee; --metal-side: #b4bcc7; --metal-end: #98a2af; --metal-edge: #8f99a6; --metal-hole: #3a414c;
+  --mat-top: #f3f5f8; --mat-left: #dfe4eb; --mat-right: #c9d1dc; --mat-edge: #b9c2cd; --bezel: #1b2027;
+  --pcb-top: #1f6b4d; --pcb-side: #175a40; --pcb-end: #104532; --pcb-edge: #2d8a64; --pad: #d8b25a;
+  --led-red: #e5484d; --led-red-off: #f9dede; --led-amber: #f0a020; --led-amber-off: #fcefd0; --led-green: #1aa572; --led-green-off: #cfe9dc;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --desk-a: #ffffff; --desk-b: #f7f8fa; --desk-c: #f6f7fb; --desk-stroke: #cbd2dc; --desk-shadow: 0 24px 60px rgba(24,32,42,.1);
+    --desk-grid: #8795a3; --desk-grid-opacity: .42; --desk-card-a: rgba(255,255,255,.92); --desk-card-b: rgba(255,255,255,.76);
+    --desk-pool: .18; --desk-contact: .16; --desk-shine: rgba(240,138,44,.2);
+    --drive-side: #dfe4eb; --drive-end: #c9d1dc; --drive-edge: #b9c2cd;
+    --metal-top: #e3e8ee; --metal-side: #b4bcc7; --metal-end: #98a2af; --metal-edge: #8f99a6; --metal-hole: #3a414c;
+    --mat-top: #f3f5f8; --mat-left: #dfe4eb; --mat-right: #c9d1dc; --mat-edge: #b9c2cd; --bezel: #1b2027;
+    --pcb-top: #1f6b4d; --pcb-side: #175a40; --pcb-end: #104532; --pcb-edge: #2d8a64; --pad: #d8b25a;
+    --led-red: #e5484d; --led-red-off: #f9dede; --led-amber: #f0a020; --led-amber-off: #fcefd0; --led-green: #1aa572; --led-green-off: #cfe9dc;
+  }
+}
+/* The hero is the query container, so phone placements below scale with the desk's own width. */
+.hero{position:relative;width:min(calc(100% - 48px),var(--max));margin:0 auto;padding:104px 0 48px;container-type:inline-size}
+.desk{--desk-pad:28px;--desk-gap:24px;position:relative;isolation:isolate;overflow:hidden;padding:var(--desk-pad);border:1px solid var(--desk-stroke);border-radius:20px;background:linear-gradient(135deg,var(--desk-a),var(--desk-b) 60%,var(--desk-c));box-shadow:var(--desk-shadow)}
+/* The rim warms toward Yi盘 on the left and greens toward the hardware on the right, as on the README banner. */
+.desk::after{content:"";position:absolute;inset:0;z-index:2;padding:1px;border-radius:inherit;background:linear-gradient(90deg,rgba(var(--carry-rgb),.7),rgba(var(--carry-rgb),0) 30%,rgba(var(--touch-rgb),0) 72%,rgba(var(--touch-rgb),.5));mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.8;pointer-events:none}
+.desk-floor{position:absolute;inset:0;z-index:-1;width:100%;height:100%;mask-image:radial-gradient(62% 62% at 50% 46%,rgba(0,0,0,.95),rgba(0,0,0,.5) 55%,transparent)}
+.desk-grid-line{fill:none;stroke:var(--desk-grid);stroke-width:.9;opacity:var(--desk-grid-opacity)}
+.desk-title{display:grid;justify-items:start;gap:8px;margin:0 0 18px;padding:16px 0 0 22px}
+.desk-bars{display:flex;gap:4px}.desk-bars i{width:18px;height:4px;border-radius:2px;background:var(--carry)}.desk-bars i:nth-child(2){background:var(--see)}.desk-bars i:nth-child(3){background:var(--touch)}
+.hero h1{margin:0;font-size:clamp(38px,4.4cqi,58px);font-weight:650;letter-spacing:-.05em;line-height:1}
+.desk-role{margin:0;color:var(--muted);font-size:13px;letter-spacing:.06em;line-height:1.3}
+/* The name sits above the drive like the README wordmark: the map tucks 110 box units up under the
+   title, and the drive's apex sits 126 units down its box, so the two never meet at any width.
+   A box unit is a column / 360, and a column is (map width - two gaps) / 3. */
+.project-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--desk-gap);margin-top:calc((2 * var(--desk-gap) - 100%) * 11 / 108)}
+.project-entry{display:flex;flex-direction:column;min-width:0;border-radius:14px;text-decoration:none}
+/* Each column draws its object in a 360 × 300 box; the glass card rises 10 units into it. */
+.desk-object{display:block;flex:none;width:100%;height:auto;overflow:visible;pointer-events:none}
+.desk-object .entry-visual{pointer-events:auto}
+.entry-card{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"code caption" "name name" "fact fact";align-content:start;gap:8px 12px;margin-top:-2.78%;padding:18px 20px;border:1px solid rgba(var(--lane-rgb),.3);border-radius:14px;background:linear-gradient(var(--desk-card-a),var(--desk-card-b));backdrop-filter:blur(10px);transition:border-color .25s,box-shadow .25s,transform .2s}
+.entry-card::before{content:"";position:absolute;top:-1px;left:20px;width:56px;height:2px;border-radius:1px;background:var(--lane)}
+.entry-code{grid-area:code;display:flex;align-items:center;gap:9px;color:var(--lane-text);font:700 12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em}
+.entry-code::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lane);opacity:.55;transition:opacity .25s,box-shadow .25s}
+.entry-caption{grid-area:caption;align-self:center;color:var(--muted);font-size:11px;line-height:1.4;text-align:right}
+.entry-name{grid-area:name;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.entry-name h2{margin:0;color:var(--text);font-size:clamp(22px,2.1vw,28px);font-weight:650;letter-spacing:-.04em;line-height:1.15}
+.entry-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid rgba(var(--lane-rgb),.45);border-radius:99px;color:var(--lane-text);background:rgba(var(--lane-rgb),.08);font-size:11px;line-height:1.4;white-space:nowrap}
+.entry-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lane)}
+.entry-arrow{margin-left:auto;color:var(--lane-text);font-size:18px;transition:transform .25s}
+.entry-fact{grid-area:fact;margin:0;color:var(--soft);font-size:13px;line-height:1.5}
+/* A fact only wraps at its " · ", never inside a phrase. */
+.entry-fact span{white-space:nowrap}
+.project-entry:is(:hover,:focus-visible,.is-preview) .entry-card{border-color:rgba(var(--lane-rgb),.65);box-shadow:0 12px 40px rgba(var(--lane-rgb),.12)}
+.project-entry:is(:hover,:focus-visible,.is-preview) .entry-code::before{opacity:1;box-shadow:0 0 0 4px rgba(var(--lane-rgb),.14),0 0 12px var(--lane)}
+.project-entry:is(:hover,:focus-visible) .entry-arrow{transform:translateY(3px)}
+.project-entry:active .entry-card{transform:translateY(1px)}
+@media(max-width:1199px){.desk{--desk-pad:22px;--desk-gap:14px}.entry-card{padding:16px}.entry-card::before{left:16px}}
+/* Materials: each part names its four tones, and every face of every box reads them. */
+.desk-object .f-left{fill:var(--p-side)}.desk-object .f-right{fill:var(--p-end)}.desk-object .f-top{fill:var(--p-top)}
+.desk-object :is(.f-left,.f-right,.f-top){stroke:var(--p-edge);stroke-width:.8;stroke-linejoin:round}
+.part-drive{--p-top:var(--drive-face-a);--p-side:var(--drive-side);--p-end:var(--drive-end);--p-edge:var(--drive-edge)}
+.part-metal{--p-top:var(--metal-top);--p-side:var(--metal-side);--p-end:var(--metal-end);--p-edge:var(--metal-edge)}
+.part-mat{--p-top:var(--mat-top);--p-side:var(--mat-left);--p-end:var(--mat-right);--p-edge:var(--mat-edge)}
+.part-monitor{--p-top:var(--mat-top);--p-side:var(--bezel);--p-end:var(--mat-right);--p-edge:var(--mat-edge)}
+.part-pcb{--p-top:var(--pcb-top);--p-side:var(--pcb-side);--p-end:var(--pcb-end);--p-edge:var(--pcb-edge)}
+.part-chip{--p-top:#1b2027;--p-side:#111418;--p-end:#0a0c0f;--p-edge:#3a414c}
+.desk-slot{fill:var(--drive-slot);stroke:var(--drive-slot-stroke);stroke-width:.8}
+.desk-port{fill:var(--metal-hole)}.desk-tongue{fill:var(--metal-top)}
+.desk-face-ring{fill:none;stroke:var(--carry-2);stroke-opacity:.32}
+.desk-face-edge{fill:none;stroke:var(--carry-2);stroke-opacity:.45;stroke-width:1.2;stroke-linejoin:round}
+.desk-brand{fill:var(--text);font-size:30px;font-weight:800;letter-spacing:0}.desk-brand tspan{fill:var(--carry-text)}
+.desk-ticks{fill:var(--carry-2)}
+.desk-screen{fill:var(--shot-bg)}
+.desk-screen-line{fill:none;stroke:var(--see);stroke-opacity:.35}
+.desk-rim{fill:none;stroke:var(--see-2);stroke-width:2.2}
+.desk-traces{fill:none;stroke:var(--touch);stroke-opacity:.5;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.desk-pads{fill:var(--pad)}.desk-holes{fill:none;stroke:var(--pad);stroke-width:1.6}
+.desk-chip-ink{fill:#c3cad4;font-size:17px;font-weight:800}
+.desk-photo-line{fill:none;stroke:var(--touch);stroke-opacity:.38}
+.led-red{--led:var(--led-red);--led-off:var(--led-red-off)}.led-amber{--led:var(--led-amber);--led-off:var(--led-amber-off)}.led-green{--led:var(--led-green);--led-off:var(--led-green-off)}
+.desk-led-carry{fill:var(--carry-2)}.desk-led-see{fill:var(--see-2)}
+.desk-led-base{fill:var(--led-off)}.desk-led-dome{fill:var(--led-off);stroke:var(--led);stroke-opacity:.5;stroke-width:.8}.desk-led-core{fill:var(--led)}
+/* Gradient stops read the same tokens, so the theme swap repaints them with everything else. */
+.stop-lane{stop-color:var(--lane)}.stop-lane.is-on{stop-opacity:var(--desk-pool)}.stop-off{stop-opacity:0}
+.stop-glow{stop-color:var(--glow)}.stop-glow.is-on{stop-opacity:.85}
+.stop-contact{stop-color:#000}.stop-contact.is-on{stop-opacity:var(--desk-contact)}
+.stop-drive-a{stop-color:var(--drive-face-a)}.stop-drive-b{stop-color:var(--drive-face-b)}
+.stop-shine{stop-color:var(--desk-shine)}.stop-shine.is-clear{stop-opacity:0}
+.stop-glare{stop-color:#fff;stop-opacity:.12}.stop-glare.is-clear{stop-opacity:0}
+.glow-carry{--glow:var(--carry-2)}.glow-red{--glow:var(--led-red)}.glow-amber{--glow:var(--led-amber)}.glow-green{--glow:var(--led-green)}
+.desk-drop{flood-color:#000;flood-opacity:var(--desk-contact)}
+
+/* Lane lights rest dim and come up while their entry is hovered, focused or previewed; the board's
+   red, amber and green follow one another like the status strip further down. */
+.desk-light{opacity:.32;transition:opacity .35s ease}
+.project-entry:is(:hover,:focus-visible,.is-preview) .desk-light{opacity:1}
+.project-entry:is(:hover,:focus-visible,.is-preview) .led-amber .desk-light{transition-delay:.12s}
+.project-entry:is(:hover,:focus-visible,.is-preview) .led-green .desk-light{transition-delay:.24s}
+.desk-pool{opacity:.78;transition:opacity .45s ease}
+.project-entry:is(:hover,:focus-visible,.is-preview) .desk-pool{opacity:1}
+/* Objects lift off their contact shadows; the monitor stands still and pans its capture instead. */
+.desk-lift,.desk-contact{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.project-entry:is(:hover,:focus-visible,.is-preview) .desk-lift{transform:translateY(-7px)}
+.project-entry:is(:hover,:focus-visible,.is-preview) .desk-board .desk-lift{transform:translateY(-4px)}
+.project-entry:is(:hover,:focus-visible,.is-preview) .desk-contact{transform:scale(.9);opacity:.7}
+.desk-shot{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.project-entry:is(:hover,:focus-visible,.is-preview) .desk-shot{transform:translateY(calc(-1px * var(--pan)))}
+/* Each deck photo turns about its own centre and fans a little further from its neighbours. */
+.deck-photo{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.project-entry:is(:hover,:focus-visible,.is-preview) .deck-photo{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+/* Phones get the README's narrow desk: objects at half scale staggered around the name, then the
+   three entries as rows. --f is one unit of that 360-wide frame. */
+@media(max-width:760px){
+.hero{width:calc(100% - 32px);padding:140px 0 36px}
+.desk{--f:calc(100cqi / 360);padding:calc(312 * var(--f)) calc(20 * var(--f)) calc(20 * var(--f));border-radius:16px}
+.desk-title{position:absolute;top:calc(30 * var(--f));left:calc(28 * var(--f));gap:calc(8 * var(--f));margin:0;padding:0}
+.desk-bars i{width:14px}
+.hero h1{font-size:calc(34 * var(--f))}
+.desk-role{font-size:12px}
+.project-map{grid-template-columns:1fr;gap:9px;margin-top:0}
+.desk-object{position:absolute;width:calc(180 * var(--f))}
+.entry-carry .desk-object{left:calc(1 * var(--f));top:calc(125 * var(--f))}
+.entry-see .desk-object{left:calc(193.4 * var(--f));top:calc(23.5 * var(--f))}
+.entry-touch .desk-object{left:calc(178.7 * var(--f));top:calc(161 * var(--f))}
+.entry-card{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"code name caption" "fact fact fact";gap:5px 9px;margin-top:0;padding:12px 14px;border-radius:12px}
+.entry-card::before{left:14px;width:40px}
+.entry-code{font-size:0;gap:0}
+.entry-name h2{font-size:19px}
+.entry-arrow{display:none}
+.entry-fact{font-size:12px}
+}

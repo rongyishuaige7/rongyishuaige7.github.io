@@ -2,9 +2,11 @@
 import "@fontsource-variable/geist/index.css";
 import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "../styles/global.css";
+import "../styles/desk.css";
 import "../styles/studio.css";
 import "../styles/motion.css";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
+import { endPlane, frontPlane, isoAt, isoBox, isoNumber, isoPoints, topPlane } from "../scripts/iso-desk";
 import timelineShot from "../assets/dsh/timeline-dark.png";
 import overviewShot from "../assets/dsh/overview-dark.png";
 import trendsShot from "../assets/dsh/trends-dark.png";
@@ -135,6 +137,29 @@ const hardwareProjects = studio.hardware.projects
   .sort((a, b) => hardwareRank(a.project.slug) - hardwareRank(b.project.slug) || a.index - b.index)
   .map(({ project }) => project);
 const heroDeck = hardwareHeroDeck.map(hardwarePhoto).filter((photo) => photo !== null);
+// The hero desk draws the capture and the photos as SVG images: one WebP each, wide enough for a
+// phone at 3x and a wide desk at 2x. The capture keeps its own ratio and pans up to its lower edge.
+const deskShot = await getImage({ src: trendsShot, width: 840, format: "webp" });
+const deskShotHeight = (210 * trendsShot.height) / trendsShot.width;
+// Resting fan of the deck (left, right, front) and the extra spread each photo takes on hover.
+const deckPoses = [
+  { at: "translate(-52 6) rotate(-8)", fan: "--fx:-10px;--fy:3px;--fr:-4deg" },
+  { at: "translate(52 4) rotate(7)", fan: "--fx:10px;--fy:3px;--fr:4deg" },
+  { at: "translate(0 -5) rotate(-1)", fan: "--fx:0px;--fy:-7px;--fr:0deg" }
+];
+const deskDeck = await Promise.all(heroDeck.slice(0, 3).map(async (photo, index) => ({
+  src: (await getImage({ src: photo.src, width: 320, format: "webp" })).src,
+  ...deckPoses[index]
+})));
+// Light pools and contact shadows sit on the desk under each object; a negative z drops them below it.
+const deskSpots = {
+  drivePool: isoAt(103, 32, -4), driveContact: isoAt(88, 32, -2),
+  monitorPool: isoAt(115, 6, -4), monitorContact: isoAt(115, 6, -2),
+  boardPool: isoAt(95, 60, -6), boardContact: isoAt(95, 60, -3)
+};
+const boardLeds = ([{ tone: "red", y: 24 }, { tone: "amber", y: 62 }, { tone: "green", y: 100 }]).map(({ tone, y }) => ({
+  tone, base: isoAt(172, y, 6), dome: isoAt(172, y, 10)
+}));
 const hardwareSignal = primarySignal("YI-Hardware-Lab");
 const verifiedHardware = hardwareProjects.filter((project) => project.evidence?.status === "verified").length;
 const hardwareEvidenceLabel: Record<string, string> = { verified: "当前提交构建通过", failure: "当前提交构建未通过", running: "当前提交构建中", unverified: "当前提交未核验", unknown: "构建证据暂不可确认" };
@@ -266,29 +291,140 @@ const lanes: Lane[] = ["carry", "see", "touch"];
     </nav>
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <h1 id="hero-title" class="hero-enter">Rongyi<span class="hero-slash" aria-hidden="true"></span></h1>
-        <div class="project-map hero-enter" style="--d:.1s" role="group" aria-label="项目入口">
-          <a class="project-entry entry-carry" href="#carry" data-lane="carry">
-            <div class="entry-copy"><h2>Yi盘 <span aria-hidden="true">↓</span></h2><p>U 盘里的 AI 工作台</p><small>受控内测</small></div>
-            <div class="entry-visual" aria-hidden="true">
-              <div class="drive-body"><div class="drive-port"><i></i><i></i><i></i></div><div class="drive-face"><b class="drive-brand"><span class="brand-latin">YI</span><span class="brand-cjk">盘</span></b><div class="drive-lines"><i></i><i></i><i></i></div></div></div>
-            </div>
-            <span class="entry-caption">功能示意</span>
-          </a>
-          <a class="project-entry entry-see" href="#see" data-lane="see">
-            <div class="entry-copy"><h2>DSH Usage <span aria-hidden="true">↓</span></h2><p>会话、Token 与模型费用</p></div>
-            <div class="entry-shot"><Image src={trendsShot} alt="" widths={[480, 820, 1180]} sizes="(max-width: 760px) 92vw, 42vw" loading="eager" fetchpriority="high" /></div>
-            <span class="entry-caption">运行截图 · 夹具数据</span>
-          </a>
-          <a class="project-entry entry-touch" href="#touch" data-lane="touch">
-            <div class="entry-copy"><h2>Hardware Lab <span aria-hidden="true">↓</span></h2><p>{hardwareOk ? `${hardwareProjects.length} 个硬件原型` : "硬件原型"}</p></div>
-            <div class="entry-visual" aria-hidden="true">
-              <div class="photo-deck">
-                {heroDeck.map((photo) => <Image src={photo.src} alt="" widths={[160, 320]} sizes="(max-width: 760px) 70px, 160px" loading="eager" style={photo.position ? `object-position:${photo.position}` : undefined} />)}
+        <div class="desk">
+          <svg class="desk-floor" aria-hidden="true">
+            <defs>
+              <pattern id="desk-grid" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="matrix(0.866 0.5 -0.866 0.5 0 0)"><path class="desk-grid-line" d="M40 0H0V40" /></pattern>
+              <radialGradient id="desk-pool-carry" data-lane="carry"><stop class="stop-lane is-on" /><stop class="stop-lane stop-off" offset="1" /></radialGradient>
+              <radialGradient id="desk-pool-see" data-lane="see"><stop class="stop-lane is-on" /><stop class="stop-lane stop-off" offset="1" /></radialGradient>
+              <radialGradient id="desk-pool-touch" data-lane="touch"><stop class="stop-lane is-on" /><stop class="stop-lane stop-off" offset="1" /></radialGradient>
+              <radialGradient id="desk-glow-carry" class="glow-carry"><stop class="stop-glow is-on" /><stop class="stop-glow stop-off" offset="1" /></radialGradient>
+              <radialGradient id="desk-glow-red" class="glow-red"><stop class="stop-glow is-on" /><stop class="stop-glow stop-off" offset="1" /></radialGradient>
+              <radialGradient id="desk-glow-amber" class="glow-amber"><stop class="stop-glow is-on" /><stop class="stop-glow stop-off" offset="1" /></radialGradient>
+              <radialGradient id="desk-glow-green" class="glow-green"><stop class="stop-glow is-on" /><stop class="stop-glow stop-off" offset="1" /></radialGradient>
+              <radialGradient id="desk-contact"><stop class="stop-contact is-on" /><stop class="stop-contact stop-off" offset="1" /></radialGradient>
+              <linearGradient id="desk-drive-top" x1="0" y1="0" x2="1" y2="1"><stop class="stop-drive-a" /><stop class="stop-drive-b" offset="1" /></linearGradient>
+              <linearGradient id="desk-shine-band" x1="0" y1="0" x2="1" y2="0"><stop class="stop-shine is-clear" /><stop class="stop-shine" offset=".5" /><stop class="stop-shine is-clear" offset="1" /></linearGradient>
+              <linearGradient id="desk-glare" x1="0" y1="0" x2="1" y2="1"><stop class="stop-glare" /><stop class="stop-glare is-clear" offset=".4" /></linearGradient>
+              <clipPath id="desk-face-clip"><rect width="176" height="64" /></clipPath>
+              <clipPath id="desk-shot-clip"><rect x="10" y="10" width="210" height="92" rx="3" /></clipPath>
+              <clipPath id="desk-photo-clip"><rect x="-64" y="-48" width="128" height="96" rx="8" /></clipPath>
+              <filter id="desk-photo-shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow class="desk-drop" dx="0" dy="10" stdDeviation="9" /></filter>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#desk-grid)" />
+          </svg>
+          <div class="desk-title hero-enter">
+            <span class="desk-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <h1 id="hero-title">Rongyi</h1>
+            <p class="desk-role">独立开发者 · Yi盘创始人</p>
+          </div>
+          <div class="project-map" role="group" aria-label="项目入口">
+            <a class="project-entry entry-carry" href="#carry" data-lane="carry">
+              <svg class="desk-object hero-enter" style="--d:.1s" viewBox="0 0 360 300" aria-hidden="true">
+                <g transform="translate(110 150)">
+                  <ellipse class="desk-pool" cx={deskSpots.drivePool[0]} cy={deskSpots.drivePool[1]} rx="150" ry="62" fill="url(#desk-pool-carry)" />
+                  <ellipse class="desk-contact" cx={deskSpots.driveContact[0]} cy={deskSpots.driveContact[1]} rx="118" ry="36" fill="url(#desk-contact)" />
+                  <g class="desk-lift entry-visual">
+                    <g class="part-drive">{isoBox(0, 0, 0, 176, 64, 24).map(({ face, points }) => <polygon class={`f-${face}`} points={points} style={face === "top" ? "fill:url(#desk-drive-top)" : undefined} />)}</g>
+                    <g class="part-metal">{isoBox(176, 12, 5, 208, 52, 19).map(({ face, points }) => <polygon class={`f-${face}`} points={points} />)}</g>
+                    <g transform={topPlane(176, 12, 19)}><rect class="desk-slot" x="9" y="8" width="7" height="7" /><rect class="desk-slot" x="9" y="25" width="7" height="7" /></g>
+                    <g transform={endPlane(208, 12, 19)}><rect class="desk-port" x="4" y="3" width="32" height="8" /><rect class="desk-tongue" x="8" y="3" width="24" height="3.5" /></g>
+                    <g transform={topPlane(0, 0, 24)}>
+                      <rect class="desk-face-ring" x="6" y="6" width="164" height="52" rx="5" />
+                      <text class="desk-brand" x="20" y="44">YI<tspan>盘</tspan></text>
+                      <g class="desk-ticks"><rect x="96" y="40" width="14" height="3" opacity=".25" /><rect x="114" y="40" width="14" height="3" opacity=".55" /><rect x="132" y="40" width="14" height="3" /></g>
+                      <circle class="desk-slot" cx="152" cy="20" r="5.5" />
+                      <circle class="desk-light" cx="152" cy="20" r="13" fill="url(#desk-glow-carry)" />
+                      <circle class="desk-light desk-led-carry" cx="152" cy="20" r="3.5" />
+                      <g clip-path="url(#desk-face-clip)"><path class="desk-shine" d="M-70 0H-30L-60 64H-100Z" fill="url(#desk-shine-band)" /></g>
+                    </g>
+                    <polyline class="desk-face-edge" points={isoPoints([[0, 64, 24], [176, 64, 24], [176, 0, 24]])} />
+                  </g>
+                </g>
+              </svg>
+              <div class="entry-card hero-enter" style="--d:.16s">
+                <div class="entry-name"><h2>Yi盘</h2><span class="entry-pill">受控内测</span><span class="entry-arrow" aria-hidden="true">↓</span></div>
+                <p class="entry-fact"><span>U 盘里的 AI 工作台</span> · <span>资料留在盘内</span></p>
+                <span class="entry-code" aria-hidden="true">01 CARRY</span>
+                <span class="entry-caption">功能示意</span>
               </div>
-            </div>
-            <span class="entry-caption">历史原型照片</span>
-          </a>
+            </a>
+            <a class="project-entry entry-see" href="#see" data-lane="see">
+              <svg class="desk-object hero-enter" style="--d:.24s" viewBox="0 0 360 300" aria-hidden="true">
+                <g transform="translate(86 181)">
+                  <ellipse class="desk-pool" cx={deskSpots.monitorPool[0]} cy={deskSpots.monitorPool[1]} rx="170" ry="60" fill="url(#desk-pool-see)" />
+                  <ellipse cx={deskSpots.monitorContact[0]} cy={deskSpots.monitorContact[1]} rx="78" ry="24" fill="url(#desk-contact)" />
+                  <g class="entry-visual">
+                    <g class="part-mat">{isoBox(80, -16, 0, 150, 28, 5).map(({ face, points }) => <polygon class={`f-${face}`} points={points} />)}</g>
+                    <g class="part-mat">{isoBox(106, -6, 5, 124, 0, 64).map(({ face, points }) => <polygon class={`f-${face}`} points={points} />)}</g>
+                    <g class="part-monitor">{isoBox(0, 0, 40, 230, 12, 172).map(({ face, points }) => <polygon class={`f-${face}`} points={points} />)}</g>
+                    <g transform={frontPlane(0, 12, 172)}>
+                      <rect class="desk-screen" x="10" y="10" width="210" height="92" rx="3" />
+                      <g clip-path="url(#desk-shot-clip)">
+                        <image class="desk-shot" style={`--pan:${isoNumber(deskShotHeight - 92)}`} x="10" y="10" width="210" height={isoNumber(deskShotHeight)} preserveAspectRatio="xMidYMin slice" href={deskShot.src} />
+                      </g>
+                      <rect x="10" y="10" width="210" height="92" rx="3" fill="url(#desk-glare)" />
+                      <rect class="desk-screen-line" x="10.5" y="10.5" width="209" height="91" rx="2.5" />
+                      <rect class="desk-light desk-rim" x="7" y="7" width="216" height="98" rx="5" />
+                      <circle class="desk-light desk-led-see" cx="115" cy="117" r="2.6" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <div class="entry-card hero-enter" style="--d:.3s">
+                <div class="entry-name"><h2>DSH Usage</h2><span class="entry-arrow" aria-hidden="true">↓</span></div>
+                <p class="entry-fact"><span>会话、Token 与模型费用</span> · <span>DSH 插件</span></p>
+                <span class="entry-code" aria-hidden="true">02 SEE</span>
+                <span class="entry-caption">运行截图 · 夹具数据</span>
+              </div>
+            </a>
+            <a class="project-entry entry-touch" href="#touch" data-lane="touch">
+              <svg class="desk-object hero-enter" style="--d:.38s" viewBox="0 0 360 300" aria-hidden="true">
+                <g transform="translate(150 115)">
+                  <ellipse class="desk-pool" cx={deskSpots.boardPool[0]} cy={deskSpots.boardPool[1]} rx="168" ry="64" fill="url(#desk-pool-touch)" />
+                  <ellipse class="desk-contact" cx={deskSpots.boardContact[0]} cy={deskSpots.boardContact[1]} rx="132" ry="44" fill="url(#desk-contact)" />
+                </g>
+                {deskDeck.length > 0 && (
+                  <g class="entry-visual" transform="translate(180 83)">
+                    {deskDeck.map((photo) => (
+                      <g transform={photo.at}>
+                        <g class="deck-photo" style={photo.fan}>
+                          <g filter="url(#desk-photo-shadow)"><g clip-path="url(#desk-photo-clip)"><image x="-64" y="-48" width="128" height="96" preserveAspectRatio="xMidYMid slice" href={photo.src} /></g></g>
+                          <rect class="desk-photo-line" x="-63.5" y="-47.5" width="127" height="95" rx="7.5" />
+                        </g>
+                      </g>
+                    ))}
+                  </g>
+                )}
+                <g class="desk-board" transform="translate(150 115)">
+                  <g class="desk-lift entry-visual">
+                    <g class="part-pcb">{isoBox(0, 0, 0, 190, 120, 6).map(({ face, points }) => <polygon class={`f-${face}`} points={points} />)}</g>
+                    <g transform={topPlane(0, 0, 6)}>
+                      <g class="desk-traces"><path d="M124 50H148V24H172" /><path d="M124 62H172" /><path d="M124 74H148V100H172" /><path d="M44 50H30V34H14" /><path d="M44 62H14" /><path d="M44 74H30V90H14" /></g>
+                      <g class="desk-pads"><rect x="9" y="29" width="10" height="10" rx="1.5" /><rect x="9" y="57" width="10" height="10" rx="1.5" /><rect x="9" y="85" width="10" height="10" rx="1.5" /></g>
+                      <g class="desk-holes"><circle cx="10" cy="10" r="4.5" /><circle cx="180" cy="10" r="4.5" /><circle cx="10" cy="110" r="4.5" /><circle cx="180" cy="110" r="4.5" /></g>
+                    </g>
+                    <g class="part-chip">{isoBox(44, 37, 6, 124, 87, 14).map(({ face, points }) => <polygon class={`f-${face}`} points={points} />)}</g>
+                    <g transform={topPlane(44, 37, 14)}><text class="desk-chip-ink" x="40" y="31" text-anchor="middle">HW LAB</text><circle class="desk-chip-ink" cx="7" cy="7" r="2" opacity=".6" /></g>
+                    {boardLeds.map((led) => (
+                      <g class={`led-${led.tone}`}>
+                        <ellipse class="desk-led-base" cx={led.base[0]} cy={led.base[1]} rx="7" ry="4" />
+                        <circle class="desk-led-dome" cx={led.dome[0]} cy={led.dome[1]} r="4.6" />
+                        <circle class="desk-light" cx={led.dome[0]} cy={led.dome[1]} r="15" fill={`url(#desk-glow-${led.tone})`} />
+                        <circle class="desk-light desk-led-core" cx={led.dome[0]} cy={led.dome[1]} r="3.6" />
+                      </g>
+                    ))}
+                  </g>
+                </g>
+              </svg>
+              <div class="entry-card hero-enter" style="--d:.44s">
+                <div class="entry-name"><h2>Hardware Lab</h2><span class="entry-arrow" aria-hidden="true">↓</span></div>
+                <p class="entry-fact">{hardwareOk ? <><span>{hardwareProjects.length} 个硬件原型</span> · <span>ESP32、STM32、树莓派</span></> : <span>ESP32、STM32 与树莓派硬件原型</span>}</p>
+                <span class="entry-code" aria-hidden="true">03 TOUCH</span>
+                <span class="entry-caption">历史原型照片</span>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
       <section class="lane section-shell" id="carry" data-lane="carry" aria-labelledby="carry-title">
