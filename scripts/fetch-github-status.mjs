@@ -7,7 +7,7 @@ const requestTimeoutMs = 12_000;
 const retryDelaysMs = [500, 1_500];
 
 const repositories = [
-  { repo: "claude-env-check" },
+  { repo: "claude-env-check", workflow: "ci.yml", scope: "跨平台单测与脚本校验" },
   { repo: "yipan-showcase" },
   { repo: "dsh-stats", workflow: "ci.yml", scope: "插件检查" },
   { repo: "dsh-team-kanban", workflow: "ci.yml", scope: "看板检查与构建" },

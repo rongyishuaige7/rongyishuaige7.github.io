@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:39:37.943Z",
+  "generatedAt": "2026-12-17T09:53:09.026Z",
   "source": "GitHub REST API + npm registry",
   "sources": {
     "publicRepos": {
@@ -39,10 +39,10 @@
       "url": "https://www.npmjs.com/package/@rongyi7/dsh-stats"
     },
     "claude-env-check": {
-      "latest": "0.2.0",
-      "publishedAt": "2026-12-17T07:45:39.074Z",
-      "versionCount": 4,
-      "versionsLast30Days": 4,
+      "latest": "0.3.1",
+      "publishedAt": "2026-12-17T09:23:55.636Z",
+      "versionCount": 6,
+      "versionsLast30Days": 6,
       "downloadsStatus": "pending",
       "downloadsLastMonth": null,
       "downloadsWindow": null,
@@ -477,11 +477,19 @@
   },
   "updates": [
     {
-      "date": "2026-12-17T07:45:39.074Z",
+      "date": "2026-12-17T09:31:28Z",
+      "lane": "carry",
+      "type": "RELEASE",
+      "title": "v0.3.1",
+      "text": "100% 只读、零依赖的 Claude Web / Desktop / Claude Code 本地网络与环境体检工具。",
+      "href": "https://github.com/rongyishuaige7/claude-env-check/releases/tag/v0.3.1"
+    },
+    {
+      "date": "2026-12-17T09:23:55.636Z",
       "lane": "carry",
       "type": "NPM",
-      "title": "claude-env-check 0.2.0",
-      "text": "npm 上共 4 个版本，近 30 天发布 4 个版本。",
+      "title": "claude-env-check 0.3.1",
+      "text": "npm 上共 6 个版本，近 30 天发布 6 个版本。",
       "href": "https://www.npmjs.com/package/claude-env-check"
     },
     {

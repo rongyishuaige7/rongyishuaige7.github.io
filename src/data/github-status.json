@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:38:53.553Z",
+  "generatedAt": "2026-12-17T09:52:27.006Z",
   "evidencePolicy": "current-default-branch-head",
   "source": "GitHub REST API",
   "repositories": {
@@ -10,14 +10,25 @@
       "license": "MIT",
       "language": "JavaScript",
       "defaultBranch": "main",
-      "headSha": "abd55008d821d3935f09217dc4ddfcc6c5f20579",
-      "headCommittedAt": "2026-12-17T08:37:49Z",
-      "pushedAt": "2026-12-17T08:37:55Z",
+      "headSha": "f1a6bf4df81ecd368c9d39e8131183bbd74afa52",
+      "headCommittedAt": "2026-12-17T09:30:41Z",
+      "pushedAt": "2026-12-17T09:31:28Z",
       "ci": {
-        "status": "not_configured"
+        "status": "completed",
+        "conclusion": "success",
+        "workflow": ".github/workflows/ci.yml",
+        "scope": "跨平台单测与脚本校验",
+        "event": "push",
+        "url": "https://github.com/rongyishuaige7/claude-env-check/actions/runs/50021239921",
+        "headSha": "f1a6bf4df81ecd368c9d39e8131183bbd74afa52",
+        "runAt": "2026-12-17T09:30:53Z",
+        "ageHours": 0.4
       },
       "release": {
-        "status": "none"
+        "status": "available",
+        "tag": "v0.3.1",
+        "publishedAt": "2026-12-17T09:31:28Z",
+        "url": "https://github.com/rongyishuaige7/claude-env-check/releases/tag/v0.3.1"
       },
       "artifact": {
         "status": "not_configured"
@@ -62,7 +73,7 @@
         "url": "https://github.com/rongyishuaige7/dsh-stats/actions/runs/49475237022",
         "headSha": "8875c5acd454c9a5ec10a405779ec6a2ca47ccd9",
         "runAt": "2026-12-15T05:57:48Z",
-        "ageHours": 50.7
+        "ageHours": 51.9
       },
       "release": {
         "status": "available",
@@ -93,7 +104,7 @@
         "url": "https://github.com/rongyishuaige7/dsh-team-kanban/actions/runs/44996043780",
         "headSha": "1929472681189392767f0c25a5f2e80020c32a07",
         "runAt": "2026-11-22T06:57:43Z",
-        "ageHours": 601.7
+        "ageHours": 602.9
       },
       "release": {
         "status": "available",
@@ -124,7 +135,7 @@
         "url": "https://github.com/rongyishuaige7/tech-mentor-studio/actions/runs/40997788316",
         "headSha": "5f0062992669bc33d091b434e02c5b956f3e72e9",
         "runAt": "2026-10-30T03:30:43Z",
-        "ageHours": 1157.1
+        "ageHours": 1158.4
       },
       "release": {
         "status": "none"
@@ -172,7 +183,7 @@
         "url": "https://github.com/rongyishuaige7/problem-solution-recorder-oss/actions/runs/40901602644",
         "headSha": "336fa402f7ac7271f7e71d86fcd3cb9978650196",
         "runAt": "2026-10-29T16:07:17Z",
-        "ageHours": 1168.5
+        "ageHours": 1169.8
       },
       "release": {
         "status": "available",
@@ -226,7 +237,7 @@
         "url": "https://github.com/rongyishuaige7/devflow-recorder/actions/runs/29339471902",
         "headSha": "978f8739946e506fd1c5867c93465493a64a1e7e",
         "runAt": "2026-07-14T14:07:52Z",
-        "ageHours": 3738.5
+        "ageHours": 3739.7
       },
       "release": {
         "status": "none"
@@ -254,7 +265,7 @@
         "url": "https://github.com/rongyishuaige7/memory-monitor/actions/runs/30213179885",
         "headSha": "2f21751b2f1d74921f61cda1c3427efe3cef568d",
         "runAt": "2026-07-26T17:43:30Z",
-        "ageHours": 3446.9
+        "ageHours": 3448.2
       },
       "release": {
         "status": "none"
@@ -282,7 +293,7 @@
         "url": "https://github.com/rongyishuaige7/pet-desktop-tauri/actions/runs/40907698908",
         "headSha": "2e7605fabdd8763f5dfd8d1fc682235bd833d743",
         "runAt": "2026-10-29T16:03:04Z",
-        "ageHours": 1168.6
+        "ageHours": 1169.8
       },
       "release": {
         "status": "none"
@@ -310,7 +321,7 @@
         "url": "https://github.com/rongyishuaige7/YI-Hardware-Lab/actions/runs/49992994544",
         "headSha": "3e3a920db8c93772f432d0ee84579b4518b5b562",
         "runAt": "2026-12-17T06:33:32Z",
-        "ageHours": 2.1
+        "ageHours": 3.3
       },
       "release": {
         "status": "none"
@@ -338,7 +349,7 @@
         "url": "https://github.com/rongyishuaige7/ESP32_RPS_Game/actions/runs/29669939600",
         "headSha": "3730095b6ddacd8bf00196251ae8aaa334730fbb",
         "runAt": "2026-07-19T02:16:22Z",
-        "ageHours": 3630.4
+        "ageHours": 3631.6
       },
       "release": {
         "status": "none"
