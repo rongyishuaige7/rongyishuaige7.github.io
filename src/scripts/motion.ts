@@ -280,9 +280,11 @@ export function initMotion() {
   const cliCopy = cliCard?.querySelector<HTMLButtonElement>("[data-cli-copy]");
   let copyTimer: number | undefined;
   cliTabs.forEach((button) => button.addEventListener("click", () => {
+    const key = button.dataset.cliTab ?? "default";
     const cmd = button.dataset.cliCmd ?? "";
     cliTabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab === button)));
     if (cliCode && cmd) cliCode.textContent = cmd;
+    if (cliCard) cliCard.dataset.cliView = key === "json" ? "json" : "text";
   }, listen));
   cliCopy?.addEventListener("click", async () => {
     const text = cliCode?.textContent?.trim();

@@ -155,7 +155,7 @@ const deskDeck = await Promise.all(heroDeck.slice(0, 3).map(async (photo, index)
 })));
 // Light pools and contact shadows sit on the desk under each object; a negative z drops them below it.
 const deskSpots = {
-  drivePool: isoAt(95, 34, -4), driveContact: isoAt(88, 34, -2),
+  drivePool: isoAt(88, 54, -4), driveContact: isoAt(88, 54, -2),
   monitorPool: isoAt(115, 6, -4), monitorContact: isoAt(115, 6, -2),
   boardPool: isoAt(95, 60, -6), boardContact: isoAt(95, 60, -3)
 };
@@ -314,7 +314,7 @@ const lanes: Lane[] = ["carry", "see", "touch"];
               <linearGradient id="desk-drive-top" x1="0" y1="0" x2="1" y2="1"><stop class="stop-drive-a" /><stop class="stop-drive-b" offset="1" /></linearGradient>
               <linearGradient id="desk-shine-band" x1="0" y1="0" x2="1" y2="0"><stop class="stop-shine is-clear" /><stop class="stop-shine" offset=".5" /><stop class="stop-shine is-clear" offset="1" /></linearGradient>
               <linearGradient id="desk-glare" x1="0" y1="0" x2="1" y2="1"><stop class="stop-glare" /><stop class="stop-glare is-clear" offset=".4" /></linearGradient>
-              <clipPath id="desk-face-clip"><rect width="130" height="48" /></clipPath>
+              <clipPath id="desk-face-clip"><rect width="144" height="80" /></clipPath>
               <clipPath id="desk-shot-clip"><rect x="10" y="10" width="210" height="92" rx="3" /></clipPath>
               <clipPath id="desk-photo-clip"><rect x="-64" y="-48" width="128" height="96" rx="8" /></clipPath>
               <filter id="desk-photo-shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow class="desk-drop" dx="0" dy="10" stdDeviation="9" /></filter>
@@ -329,25 +329,51 @@ const lanes: Lane[] = ["carry", "see", "touch"];
           <div class="project-map" role="group" aria-label="项目入口">
             <a class="project-entry entry-carry" href="#carry" data-lane="carry">
               <svg class="desk-object hero-enter" style="--d:.1s" viewBox="0 0 360 300" aria-hidden="true">
-                <g transform="translate(110 150)">
-                  <ellipse class="desk-pool" cx={deskSpots.drivePool[0]} cy={deskSpots.drivePool[1]} rx="150" ry="62" fill="url(#desk-pool-carry)" />
-                  <ellipse class="desk-contact" cx={deskSpots.driveContact[0]} cy={deskSpots.driveContact[1]} rx="118" ry="36" fill="url(#desk-contact)" />
+                <g transform="translate(110 132)">
+                  <ellipse class="desk-pool" cx={deskSpots.drivePool[0]} cy={deskSpots.drivePool[1]} rx="158" ry="66" fill="url(#desk-pool-carry)" />
+                  <ellipse class="desk-contact" cx={deskSpots.driveContact[0]} cy={deskSpots.driveContact[1]} rx="126" ry="44" fill="url(#desk-contact)" />
                   <g class="desk-lift entry-visual">
-                    <g class="part-drive">{isoBox(0, 0, 0, 176, 68, 22).map(({ face, points }) => <polygon class={`f-${face}`} points={points} style={face === "top" ? "fill:url(#desk-drive-top)" : undefined} />)}</g>
-                    <g class="part-metal">{isoBox(176, 14, 4, 206, 54, 18).map(({ face, points }) => <polygon class={`f-${face}`} points={points} />)}</g>
-                    <g transform={topPlane(176, 14, 18)}><rect class="desk-slot" x="9" y="8" width="7" height="7" /><rect class="desk-slot" x="9" y="25" width="7" height="7" /></g>
-                    <g transform={endPlane(206, 14, 18)}><rect class="desk-port" x="4" y="3" width="32" height="8" /><rect class="desk-tongue" x="8" y="3" width="24" height="3.5" /></g>
-                    <g class="part-chip">{isoBox(16, 10, 22, 146, 58, 28).map(({ face, points }) => <polygon class={`f-${face}`} points={points} style={face === "top" ? "fill:url(#desk-drive-top)" : undefined} />)}</g>
-                    <g transform={topPlane(16, 10, 28)}>
-                      <rect class="desk-face-ring" x="4" y="4" width="122" height="40" rx="5" />
-                      <text class="desk-brand desk-brand-pod" x="12" y="27">YI<tspan>CLAUDE</tspan></text>
-                      <g class="desk-ticks"><rect x="14" y="34" width="18" height="2.5" opacity=".3" /><rect x="36" y="34" width="24" height="2.5" opacity=".6" /><rect x="64" y="34" width="30" height="2.5" /></g>
-                      <circle class="desk-slot" cx="112" cy="14" r="4.8" />
-                      <circle class="desk-light" cx="112" cy="14" r="12" fill="url(#desk-glow-carry)" />
-                      <circle class="desk-light desk-led-carry" cx="112" cy="14" r="3.2" />
-                      <g clip-path="url(#desk-face-clip)"><path class="desk-shine" d="M-70 0H-30L-60 64H-100Z" fill="url(#desk-shine-band)" /></g>
+                    <g class="part-drive">{isoBox(0, 0, 0, 176, 108, 22).map(({ face, points }) => <polygon class={`f-${face}`} points={points} />)}</g>
+                    <g transform={frontPlane(0, 108, 22)}>
+                      <rect class="desk-slot" x="18" y="8" width="42" height="5" rx="2" />
+                      <rect class="desk-slot" x="68" y="8" width="20" height="5" rx="2" />
+                      <rect class="desk-bar-carry" x="132" y="9" width="28" height="3.5" rx="1.75" />
                     </g>
-                    <polyline class="desk-face-edge" points={isoPoints([[16, 58, 28], [146, 58, 28], [146, 10, 28]])} />
+                    <g transform={endPlane(176, 0, 22)}>
+                      <rect class="desk-slot" x="18" y="7" width="72" height="4" rx="1.5" />
+                      <rect class="desk-slot" x="18" y="14" width="72" height="4" rx="1.5" />
+                    </g>
+                    <g transform={topPlane(0, 0, 22)}>
+                      <rect class="desk-moat" x="9" y="8" width="158" height="92" rx="7" />
+                      <rect class="desk-moat-shadow" x="18" y="16" width="140" height="76" rx="5" />
+                      <circle class="desk-standoff" cx="12" cy="11" r="2.2" />
+                      <circle class="desk-standoff" cx="164" cy="11" r="2.2" />
+                      <circle class="desk-standoff" cx="12" cy="97" r="2.2" />
+                      <circle class="desk-standoff" cx="164" cy="97" r="2.2" />
+                    </g>
+                    <g class="desk-core-levitate">
+                      <g class="part-chip">{isoBox(16, 14, 28, 160, 94, 42).map(({ face, points }) => <polygon class={`f-${face}`} points={points} style={face === "top" ? "fill:url(#desk-drive-top)" : undefined} />)}</g>
+                      <g transform={topPlane(16, 14, 42)}>
+                        <rect class="desk-face-ring" x="5" y="5" width="134" height="70" rx="5" />
+                        <path class="desk-reticle" d="M10 18V10H18M126 10H134V18M10 62V70H18M126 70H134V62" />
+                        <g class="desk-shield-icon" transform="translate(15 17)">
+                          <path d="M9 1L17 4.2V9.8C17 14.5 13.5 18.4 9 20C4.5 18.4 1 14.5 1 9.8V4.2L9 1Z" />
+                          <path class="desk-shield-check" d="M5.8 10.2L8 12.4L12.5 7.8" />
+                        </g>
+                        <text class="desk-brand desk-brand-pod" x="37" y="34">YI<tspan>CLAUDE</tspan></text>
+                        <g class="desk-ticks">
+                          <rect x="16" y="48" width="24" height="3.5" rx="1.5" />
+                          <rect x="44" y="48" width="28" height="3.5" rx="1.5" opacity=".6" />
+                          <rect x="76" y="48" width="32" height="3.5" rx="1.5" opacity=".28" />
+                          <rect x="16" y="58" width="66" height="2" rx="1" opacity=".2" />
+                        </g>
+                        <circle class="desk-slot" cx="124" cy="21" r="5" />
+                        <circle class="desk-light" cx="124" cy="21" r="13" fill="url(#desk-glow-carry)" />
+                        <circle class="desk-light desk-led-carry" cx="124" cy="21" r="3.2" />
+                        <g clip-path="url(#desk-face-clip)"><path class="desk-shine" d="M-70 0H-30L-60 80H-100Z" fill="url(#desk-shine-band)" /></g>
+                      </g>
+                      <polyline class="desk-face-edge" points={isoPoints([[16, 94, 42], [160, 94, 42], [160, 14, 42]])} />
+                    </g>
                   </g>
                 </g>
               </svg>
@@ -441,65 +467,104 @@ const lanes: Lane[] = ["carry", "see", "touch"];
         <div class="section-heading reveal">
           <h2 id="carry-title">YIClaude 与本地隔离</h2>
         </div>
-        <article class="project-featured reveal">
+        <article class="project-featured yc-featured reveal">
           <div class="project-main">
-            <h3 class="project-title"><span class="project-title-latin">YI</span><span class="project-title-cjk">Claude</span></h3>
+            <h3 class="project-title"><span class="project-title-latin">YI</span><span class="project-title-cjk yc-brand-grad">Claude</span></h3>
             <p class="project-summary">{yiclaude.summary}</p>
             <div class="tags">{yiclaude.tags.map((tag) => <span>{tag}</span>)}</div>
+            <dl class="metric-strip yc-metrics">
+              <div><dt>源码与配置</dt><dd>100%<small>本地</small></dd></div>
+              <div><dt>指纹与遥测</dt><dd>15 项<small>剥离</small></dd></div>
+              <div><dt>网络防漏策略</dt><dd>Fail-Closed</dd></div>
+            </dl>
             <div class="project-links">
-              <a class="button primary" href={yiclaude.href} target="_blank" rel="noreferrer">进入 yiclaude.cc <span>↗</span></a>
+              <a class="button primary yc-cta" href={yiclaude.href} target="_blank" rel="noreferrer">进入 yiclaude.cc <span>↗</span></a>
               <a class="button secondary" href={yiclaude.guideHref} target="_blank" rel="noreferrer">架构指南 <span>↗</span></a>
               <span class="status active"><i></i>{yiclaude.status}</span>
             </div>
             <p class="caveat">安全边界 · 所有环境脚本与会话记录 100% 留在本地执行，不上传私钥或本地工作目录。</p>
           </div>
-          <figure class="yipan-flow" data-loop>
-            <figcaption>
-              <span class="flow-label">结构示意 · 双端通用</span>
-              <span class="visually-hidden">宿主机工作台先经 Seatbelt 与 WSL2 Bubblewrap 应用及指纹剥离，再进入独立容器与绑定浏览器的 YIClaude 运行层，所有流量强制经过静态住宅出口校验与 Fail-Closed 阻断门禁，并由开源 claude-env-check 做本地只读巡检确认零泄漏。</span>
+          <figure class="yc-stage" data-loop>
+            <figcaption class="yc-stage-bar">
+              <span class="yc-stage-title">ISOLATION TOPOLOGY · SEATBELT / WSL2</span>
+              <span class="yc-guard-pill"><i></i>ZERO-LEAK GUARD</span>
+              <span class="visually-hidden">宿主机工作台先经 Seatbelt 与 WSL2 Bubblewrap 应用及指纹剥离，再进入独立容器与宿主 GPU 浏览器的 YIClaude 运行层；所有外发流量经过静态住宅出口校验与 Fail-Closed 门禁，直连与 IPv6/DNS 泄漏尝试在入口即被阻断启动。</span>
             </figcaption>
-            <div class="flow" aria-hidden="true">
-              <div class="flow-drive">
-                <span class="flow-drive-tag">宿主机本地</span>
-                <span class="flow-rail"><b>零直连 · 本机源码</b></span>
-                <div class="flow-node n1"><b>内核与指纹隔离</b><small>Seatbelt / WSL2 + Bubblewrap · 15 项遥测重置</small></div>
-                <div class="flow-step s1"><i></i><span>沙箱启动</span></div>
-                <div class="flow-node n2"><b>YIClaude 隔离工作台</b><small>独立运行 Claude Code / Desktop 与宿主 GPU 浏览器</small></div>
-                <div class="flow-step s2"><i></i><span>强制代理绑定</span></div>
-                <div class="flow-node n3"><b>静态住宅出口门禁</b><small>Fail-Closed 阻断直连与 IPv6 暴露</small></div>
+            <div class="yc-grid" aria-hidden="true">
+              <div class="yc-chamber">
+                <span class="yc-chamber-tag">本地隔离舱 · DOUBLE-WALL</span>
+                <div class="yc-scan"></div>
+                <div class="yc-node n1">
+                  <svg class="yc-ico" viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></svg>
+                  <div><b>本地源码与项目</b><small>100% 保留在本机磁盘，零上传</small></div>
+                </div>
+                <div class="yc-pipe p1"><i></i><span>Seatbelt / WSL2 + bwrap 挂载</span></div>
+                <div class="yc-node is-core n2">
+                  <div class="yc-node-head">
+                    <svg class="yc-ico" viewBox="0 0 20 20"><path d="M10 2l7 2.8v4.9c0 4.3-3 7.8-7 9.3-4-1.5-7-5-7-9.3V4.8L10 2z" /><path d="M7.2 10.3l2 2 3.8-4" /></svg>
+                    <div><b>YIClaude 隔离运行层</b><small>硬件指纹与 15 项遥测彻底剥离</small></div>
+                  </div>
+                  <div class="yc-runtime-chips">
+                    <span>Claude Code</span><span>Desktop</span><span>Camoufox GPU</span>
+                  </div>
+                </div>
               </div>
-              <div class="flow-link"><span class="out"><i></i>只读巡检</span><span class="back"><i></i>放行确认</span></div>
-              <div class="flow-cloud"><b>Env Check</b><small>claude-env-check</small></div>
+              <div class="yc-gates">
+                <div class="yc-gate is-allow">
+                  <div class="yc-gate-wire"><i></i><span>住宅出站 · 放行</span></div>
+                  <div class="yc-gate-card">
+                    <div class="yc-gate-head"><b>静态住宅出口</b><span class="yc-state">ALLOW</span></div>
+                    <small>Fail-Closed 强制绑定</small>
+                  </div>
+                </div>
+                <div class="yc-gate is-block">
+                  <div class="yc-gate-wire"><i></i><em class="yc-barrier" title="阻断直连与泄漏">✕</em><span>直连 / IPv6 / DNS</span></div>
+                  <div class="yc-gate-card">
+                    <div class="yc-gate-head"><b>裸机网络尝试</b><span class="yc-state">BLOCKED</span></div>
+                    <small>检测异常立即阻断启动</small>
+                  </div>
+                </div>
+              </div>
             </div>
           </figure>
         </article>
-        <div class="cli-card reveal" data-cli-card>
-          <div class="cli-card-copy">
-            <div class="cli-card-head">
-              <h3>{claudeEnvCheck.name}</h3>
-              <span class="entry-pill">{envCheckNpm.latest ? `npm v${envCheckNpm.latest}` : "npm"}</span>
-              {envCheckSignal && <a class={`signal-chip ${envCheckSignal.tone}`} href={envCheckSignal.href} target="_blank" rel="noreferrer"><i></i>{envCheckSignal.label} ↗</a>}
-            </div>
-            <p>{claudeEnvCheck.summary}</p>
-            <div class="cli-links">
-              <a class="text-link" href={claudeEnvCheck.href} target="_blank" rel="noreferrer">GitHub 源码 ↗</a>
-              {envCheckNpm.url && <a class="text-link" href={envCheckNpm.url} target="_blank" rel="noreferrer">npm 主页 ↗</a>}
-              <a class="text-link" href={yiclaude.workbenchHref} target="_blank" rel="noreferrer">Workbench 架构 ↗</a>
-            </div>
-          </div>
-          <div class="cli-box">
-            <div class="cli-tabs" role="group" aria-label="选择运行方式">
+        <figure class="app-window env-terminal reveal" data-cli-card data-cli-view="text" aria-label="claude-env-check 诊断终端">
+          <div class="app-chrome env-chrome">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <strong class="env-name">{claudeEnvCheck.name}</strong>
+            <span class="entry-pill">{envCheckNpm.latest ? `npm v${envCheckNpm.latest}` : "npm"}</span>
+            {envCheckSignal && <a class={`signal-chip ${envCheckSignal.tone}`} href={envCheckSignal.href} target="_blank" rel="noreferrer"><i></i>{envCheckSignal.label} ↗</a>}
+            <div class="shot-tabs env-tabs" role="group" aria-label="选择诊断命令模式">
               {cliCommands.map((item, index) => (
                 <button type="button" data-cli-tab={item.key} data-cli-cmd={item.cmd} aria-pressed={index === 0 ? "true" : "false"}>{item.label}</button>
               ))}
             </div>
-            <div class="cli-cmd-row">
+          </div>
+          <div class="env-body">
+            <div class="env-cmd-row">
+              <span class="env-prompt" aria-hidden="true">$</span>
               <code data-cli-code>{cliCommands[0].cmd}</code>
               <button class="cli-copy" type="button" data-cli-copy aria-label="复制诊断命令">复制</button>
             </div>
-            <small class="caveat">{claudeEnvCheck.caveat}</small>
+            <div class="env-output">
+              <div class="env-lines env-lines-text">
+                <p><span class="env-pill is-pass">PASS</span><b>Proxy egress</b><span>Bound to local gateway · direct bypass disabled</span></p>
+                <p><span class="env-pill is-pass">PASS</span><b>IPv6 / WebRTC</b><span>No unrouted host address exposure detected</span></p>
+                <p><span class="env-pill is-pass">PASS</span><b>DNS routing</b><span>Resolved inside tunnel · zero split-DNS leak</span></p>
+                <p><span class="env-pill is-info">INFO</span><b>Audit scope</b><span>{claudeEnvCheck.caveat}</span></p>
+              </div>
+              <pre class="env-lines env-lines-json"><code>{`{\n  "tool": "claude-env-check",\n  "mode": "read-only",\n  "egress": { "proxyBound": true, "directBypass": false },\n  "leaks": { "ipv6": false, "dns": false }\n}`}</code></pre>
+            </div>
           </div>
-        </div>
+          <figcaption class="env-foot">
+            <span>示例输出 · 零依赖只读 CLI，覆盖 Claude Web / Desktop / Claude Code</span>
+            <div class="cli-links">
+              <a href={claudeEnvCheck.href} target="_blank" rel="noreferrer">GitHub 源码 ↗</a>
+              {envCheckNpm.url && <a href={envCheckNpm.url} target="_blank" rel="noreferrer">npm 主页 ↗</a>}
+              <a href={yiclaude.workbenchHref} target="_blank" rel="noreferrer">Workbench 架构 ↗</a>
+            </div>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="lane section-shell" id="see" data-lane="see" aria-labelledby="see-title">

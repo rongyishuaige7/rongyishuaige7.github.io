@@ -82,9 +82,18 @@
 .part-chip{--p-top:#1b2027;--p-side:#111418;--p-end:#0a0c0f;--p-edge:#3a414c}
 .desk-slot{fill:var(--drive-slot);stroke:var(--drive-slot-stroke);stroke-width:.8}
 .desk-port{fill:var(--metal-hole)}.desk-tongue{fill:var(--metal-top)}
+.desk-bar-carry{fill:var(--carry-2);opacity:.82}
+.desk-moat{fill:rgba(var(--carry-rgb),.045);stroke:var(--carry-2);stroke-opacity:.52;stroke-width:1.1;stroke-dasharray:5 4;transition:stroke-opacity .35s ease,fill .35s ease}
+.desk-moat-shadow{fill:rgba(0,0,0,.38)}
+:root[data-theme="light"] .desk-moat-shadow{fill:rgba(24,32,42,.12)}
+@media (prefers-color-scheme: light){:root:not([data-theme]) .desk-moat-shadow{fill:rgba(24,32,42,.12)}}
+.desk-standoff{fill:var(--carry);opacity:.65}
+.desk-reticle{fill:none;stroke:var(--carry-2);stroke-opacity:.58;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.desk-shield-icon{fill:rgba(var(--carry-rgb),.15);stroke:var(--carry-text);stroke-width:1.4;stroke-linejoin:round}
+.desk-shield-check{fill:none;stroke:var(--carry-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .desk-face-ring{fill:none;stroke:var(--carry-2);stroke-opacity:.32}
-.desk-face-edge{fill:none;stroke:var(--carry-2);stroke-opacity:.45;stroke-width:1.2;stroke-linejoin:round}
-.desk-brand{fill:var(--text);font-size:30px;font-weight:800;letter-spacing:0}.desk-brand tspan{fill:var(--carry-text)}.desk-brand-pod{font-size:17px;letter-spacing:.04em}
+.desk-face-edge{fill:none;stroke:var(--carry-2);stroke-opacity:.5;stroke-width:1.2;stroke-linejoin:round}
+.desk-brand{fill:var(--text);font-size:30px;font-weight:800;letter-spacing:0}.desk-brand tspan{fill:var(--carry-text)}.desk-brand-pod{font-size:16.5px;letter-spacing:.04em}
 .desk-ticks{fill:var(--carry-2)}
 .desk-screen{fill:var(--shot-bg)}
 .desk-screen-line{fill:none;stroke:var(--see);stroke-opacity:.35}
@@ -115,8 +124,11 @@
 .desk-pool{opacity:.78;transition:opacity .45s ease}
 .project-entry:is(:hover,:focus-visible,.is-preview) .desk-pool{opacity:1}
 /* Objects lift off their contact shadows; the monitor stands still and pans its capture instead. */
-.desk-lift,.desk-contact{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.desk-lift,.desk-core-levitate,.desk-contact{transform-box:fill-box;transform-origin:center;transition:transform .48s cubic-bezier(.16,1,.3,1),opacity .45s}
 .project-entry:is(:hover,:focus-visible,.is-preview) .desk-lift{transform:translateY(-7px)}
+.entry-carry:is(:hover,:focus-visible,.is-preview) .desk-lift{transform:translateY(-3px)}
+.entry-carry:is(:hover,:focus-visible,.is-preview) .desk-core-levitate{transform:translateY(-10px)}
+.entry-carry:is(:hover,:focus-visible,.is-preview) .desk-moat{stroke-opacity:.95;fill:rgba(var(--carry-rgb),.09)}
 .project-entry:is(:hover,:focus-visible,.is-preview) .desk-board .desk-lift{transform:translateY(-4px)}
 .project-entry:is(:hover,:focus-visible,.is-preview) .desk-contact{transform:scale(.9);opacity:.7}
 .desk-shot{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
