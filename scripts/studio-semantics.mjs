@@ -61,6 +61,8 @@ export function releaseFeedText({ repo, tag, body, summaries = {} }, max = 72) {
 export function isOwnedPublicHref(href, owner) {
   return (
     typeof href === "string" &&
-    (href.startsWith(`https://github.com/${owner}/`) || href.startsWith(`https://www.npmjs.com/package/@rongyi7/`))
+    (href.startsWith(`https://github.com/${owner}/`) ||
+      href.startsWith("https://www.npmjs.com/package/@rongyi7/") ||
+      href === "https://www.npmjs.com/package/claude-env-check")
   );
 }

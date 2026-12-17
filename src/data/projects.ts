@@ -16,19 +16,40 @@ export type ToolGroup = {
 };
 
 export const laneMeta: Record<Lane, { index: string; short: string; word: string; label: string; href: string }> = {
-  carry: { index: "01", short: "Yi盘", word: "随身", label: "CARRY", href: "#carry" },
-  see: { index: "02", short: "工具", word: "可见", label: "SEE", href: "#see" },
-  touch: { index: "03", short: "硬件", word: "可触", label: "TOUCH", href: "#touch" }
+  carry: { index: "01", short: "YIClaude", word: "隔离", label: "ISOLATE", href: "#carry" },
+  see: { index: "02", short: "工具", word: "效率", label: "TOOLS", href: "#see" },
+  touch: { index: "03", short: "实验室", word: "归档", label: "LAB", href: "#touch" }
+};
+
+export const yiclaude = {
+  name: "YIClaude",
+  tagline: "本地优先的Claude双端隔离工作台",
+  summary: "专为macOS与Windows构建的独立沙箱工作台：源码与会话100%留在本地，提供原生Seatbelt / WSL2 + Bubblewrap内核隔离、硬件指纹与15项遥测剥离、Fail-Closed静态住宅出口以及宿主GPU加速独立浏览器，并开放免费只读诊断工具claude-env-check。",
+  status: "正式发布 · macOS / Windows",
+  tags: ["Seatbelt / WSL2 + Bubblewrap", "硬件指纹隔离", "Fail-Closed 住宅出口", "100% 本地源码"],
+  href: "https://yiclaude.cc/",
+  guideHref: "https://yiclaude.cc/guide",
+  workbenchHref: "https://yiclaude.cc/workbench"
+};
+
+export const claudeEnvCheck: Project = {
+  slug: "claude-env-check",
+  name: "claude-env-check",
+  summary: "开源零依赖只读CLI，用于排查Claude Web、Desktop与Claude Code的网络代理泄漏、IPv6暴露及DNS分流风险。",
+  status: "开源只读 CLI · npm",
+  tags: ["Zero-dependency", "Read-only", "Claude Code", "Network Audit"],
+  href: "https://github.com/rongyishuaige7/claude-env-check",
+  caveat: "仅做本机只读巡检，不修改系统配置，也不上传密钥或日志。"
 };
 
 export const yipan: Project = {
   slug: "yipan-showcase",
   name: "Yi盘",
-  summary: "资料、任务记录和产出保存在盘内，智能处理主要调用云端模型。",
-  status: "受控内测",
+  summary: "早期U盘随身AI工作台实验：资料、任务记录和产出留在盘内，现作为过往原型归档保留。",
+  status: "过往探索 · 归档",
   tags: ["U 盘存储", "云端模型"],
   href: "https://github.com/rongyishuaige7/yipan-showcase",
-  caveat: "Linux 测试最完整；Windows 与 macOS 仍在真机测试。"
+  caveat: "当前主力已转向 YIClaude 独立桌面隔离工作台。"
 };
 
 export const dshUsage: Project = {
@@ -45,6 +66,14 @@ export const toolGroups: ToolGroup[] = [
     label: "AGENT 工作流",
     tools: [
       {
+        slug: "dsh-team-kanban",
+        name: "DSH Team Kanban",
+        summary: "多Agent团队实时看板：解析本地会话与遥测事件流，清晰呈现Subagent接力链路、上下文占用与任务状态。",
+        tags: ["Multi-Agent", "Telemetry", "Kanban"],
+        href: "https://github.com/rongyishuaige7/dsh-team-kanban",
+        caveat: "纯本地运行，直接读取本地会话与日志。"
+      },
+      {
         slug: "tech-mentor-studio",
         name: "Tech Mentor Studio",
         summary: "本地工作台：读仓库、提交和未提交改动，按架构意图、流转图、源码解剖和暗坑四个阶段带读。",
@@ -58,19 +87,19 @@ export const toolGroups: ToolGroup[] = [
         summary: "将排障过程保存为 Markdown，供人和 Agent 检索。",
         tags: ["Agent Skill", "Markdown", "Shell"],
         href: "https://github.com/rongyishuaige7/problem-solution-recorder-oss"
-      },
-      {
-        slug: "ningque",
-        name: "宁缺",
-        summary: "由 Codex 构思、设计与开发的审美公报；我负责审查、授权和发布。",
-        tags: ["Codex", "GitHub Pages", "Editorial"],
-        href: "https://github.com/rongyishuaige7/ningque"
       }
     ]
   },
   {
-    label: "桌面工具",
+    label: "桌面与系统工具",
     tools: [
+      {
+        slug: "macos-memory-monitor",
+        name: "Memory Monitor",
+        summary: "菜单栏常驻的内存状态解释器：把进程折叠成可解释的工作组，记录 24 小时历史，并以审计方式执行受保护的进程操作。",
+        tags: ["Swift", "SwiftUI", "macOS"],
+        href: "https://github.com/rongyishuaige7/macos-memory-monitor"
+      },
       {
         slug: "devflow-recorder",
         name: "DevFlow Recorder",
@@ -80,19 +109,19 @@ export const toolGroups: ToolGroup[] = [
         caveat: "GNOME Wayland 是当前主路径。"
       },
       {
-        slug: "macos-memory-monitor",
-        name: "Memory Monitor",
-        summary: "菜单栏常驻的内存状态解释器：把进程折叠成可解释的工作组，记录 24 小时历史，并以审计方式执行受保护的进程操作。",
-        tags: ["Swift", "SwiftUI", "macOS"],
-        href: "https://github.com/rongyishuaige7/macos-memory-monitor"
-      },
-      {
         slug: "pet-desktop-tauri",
         name: "Desktop Pet",
         summary: "Linux / macOS 桌面宠物：Tauri + Rust 原生窗口，内置奶蛙六动作帧包。",
         tags: ["Tauri", "Rust", "AppKit", "GTK"],
         href: "https://github.com/rongyishuaige7/pet-desktop-tauri",
         caveat: "Windows 暂无原生宠物窗口；macOS 构建尚未公证。"
+      },
+      {
+        slug: "ningque",
+        name: "宁缺",
+        summary: "由 Codex 构思、设计与开发的审美公报；我负责审查、授权和发布。",
+        tags: ["Codex", "GitHub Pages", "Editorial"],
+        href: "https://github.com/rongyishuaige7/ningque"
       }
     ]
   }
@@ -101,6 +130,7 @@ export const toolGroups: ToolGroup[] = [
 // Tool thumbnails are copies of each repository's own public screenshot or share image (see README).
 // Tools missing here have no public screenshot and keep a text-only row.
 export const toolShots: Record<string, { alt: string; label: string; fit?: "contain"; position?: string }> = {
+  "dsh-team-kanban": { alt: "DSH Team Kanban 深色看板界面：多栏并行显示活跃Agent会话、Subagent归属与上下文统计", label: "主看板 · 运行截图" },
   ningque: { alt: "宁缺第 001 号判词分享图：正文的骨头，正式承认 Source Han Sans SC 2.005R", label: "001 号判词分享图", fit: "contain" },
   "devflow-recorder": { alt: "DevFlow Recorder 浏览器预览界面：今天的开发轨迹与活动时间线，条目标注为示例数据", label: "浏览器预览 · 示例数据", position: "0 0" },
   "pet-desktop-tauri": { alt: "Desktop Pet 陪伴页：三维小奶蛙站在动作预览区，页面标注为网页演示模式", label: "浏览器预览 · 内置奶蛙帧包" },

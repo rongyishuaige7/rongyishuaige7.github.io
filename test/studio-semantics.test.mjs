@@ -70,6 +70,7 @@ test("hasCJK separates Chinese copy from English release bodies", () => {
 test("feed links must stay inside the owner's public GitHub or npm scope", () => {
   assert.equal(isOwnedPublicHref("https://github.com/rongyishuaige7/ningque/releases/tag/v1.0.0", "rongyishuaige7"), true);
   assert.equal(isOwnedPublicHref("https://www.npmjs.com/package/@rongyi7/dsh-stats", "rongyishuaige7"), true);
+  assert.equal(isOwnedPublicHref("https://www.npmjs.com/package/claude-env-check", "rongyishuaige7"), true);
   assert.equal(isOwnedPublicHref("https://github.com/someone-else/repo", "rongyishuaige7"), false);
   assert.equal(isOwnedPublicHref(undefined, "rongyishuaige7"), false);
 });

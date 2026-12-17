@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-10-30T07:01:04.501Z",
+  "generatedAt": "2026-12-17T08:39:37.943Z",
   "source": "GitHub REST API + npm registry",
   "sources": {
     "publicRepos": {
       "status": "ok",
-      "count": 46
+      "count": 52
     },
     "npm": {
       "status": "ok",
@@ -26,17 +26,27 @@
   },
   "npm": {
     "@rongyi7/dsh-stats": {
-      "latest": "0.5.2",
-      "publishedAt": "2026-10-28T10:49:16.675Z",
-      "versionCount": 97,
-      "versionsLast30Days": 4,
+      "latest": "0.5.4",
+      "publishedAt": "2026-12-13T05:46:16.012Z",
+      "versionCount": 99,
+      "versionsLast30Days": 2,
       "downloadsStatus": "ok",
-      "downloadsLastMonth": 1215,
+      "downloadsLastMonth": 2801,
       "downloadsWindow": {
-        "start": "2026-09-29",
-        "end": "2026-10-28"
+        "start": "2026-11-16",
+        "end": "2026-12-15"
       },
       "url": "https://www.npmjs.com/package/@rongyi7/dsh-stats"
+    },
+    "claude-env-check": {
+      "latest": "0.2.0",
+      "publishedAt": "2026-12-17T07:45:39.074Z",
+      "versionCount": 4,
+      "versionsLast30Days": 4,
+      "downloadsStatus": "pending",
+      "downloadsLastMonth": null,
+      "downloadsWindow": null,
+      "url": "https://www.npmjs.com/package/claude-env-check"
     }
   },
   "hardware": {
@@ -467,12 +477,28 @@
   },
   "updates": [
     {
-      "date": "2026-10-28T10:49:16.675Z",
+      "date": "2026-12-17T07:45:39.074Z",
+      "lane": "carry",
+      "type": "NPM",
+      "title": "claude-env-check 0.2.0",
+      "text": "npm 上共 4 个版本，近 30 天发布 4 个版本。",
+      "href": "https://www.npmjs.com/package/claude-env-check"
+    },
+    {
+      "date": "2026-12-13T05:46:16.012Z",
       "lane": "see",
       "type": "NPM",
-      "title": "@rongyi7/dsh-stats 0.5.2",
-      "text": "npm 上共 97 个版本，近 30 天发布 4 个版本。",
+      "title": "@rongyi7/dsh-stats 0.5.4",
+      "text": "npm 上共 99 个版本，近 30 天发布 2 个版本。",
       "href": "https://www.npmjs.com/package/@rongyi7/dsh-stats"
+    },
+    {
+      "date": "2026-11-22T03:30:20Z",
+      "lane": "see",
+      "type": "RELEASE",
+      "title": "v0.6.0 — 精密遥测、实时因果接力、离席追帧与收口星图战报",
+      "text": "精密遥测与实时因果接力大版本升级：引入机械字轮与非色彩校准进度槽、窄栏（<540px）左侧垂直微弧血缘、完工绿色因果接力与解扣脉冲、运行停滞嗅…",
+      "href": "https://github.com/rongyishuaige7/dsh-team-kanban/releases/tag/v0.6.0"
     },
     {
       "date": "2026-10-23T13:24:23Z",

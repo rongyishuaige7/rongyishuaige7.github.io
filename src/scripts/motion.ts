@@ -274,6 +274,31 @@ export function initMotion() {
     loops.forEach((el) => { el.dataset.loop = "paused"; });
     shots?.classList.remove("is-rotating");
   };
+  const cliCard = document.querySelector<HTMLElement>("[data-cli-card]");
+  const cliTabs = [...(cliCard?.querySelectorAll<HTMLButtonElement>("button[data-cli-tab]") ?? [])];
+  const cliCode = cliCard?.querySelector<HTMLElement>("[data-cli-code]");
+  const cliCopy = cliCard?.querySelector<HTMLButtonElement>("[data-cli-copy]");
+  let copyTimer: number | undefined;
+  cliTabs.forEach((button) => button.addEventListener("click", () => {
+    const cmd = button.dataset.cliCmd ?? "";
+    cliTabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab === button)));
+    if (cliCode && cmd) cliCode.textContent = cmd;
+  }, listen));
+  cliCopy?.addEventListener("click", async () => {
+    const text = cliCode?.textContent?.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard?.writeText(text);
+      cliCopy.dataset.copied = "true";
+      cliCopy.textContent = "已复制";
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        delete cliCopy.dataset.copied;
+        cliCopy.textContent = "复制";
+      }, 1800);
+    } catch { /* Clipboard permission denied or unavailable; leave static command visible. */ }
+  }, listen);
+
   window.addEventListener("pagehide", (event) => { if (!event.persisted) dispose(); }, listen);
   root.classList.add("motion-ready");
   return dispose;

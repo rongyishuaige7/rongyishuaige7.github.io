@@ -84,7 +84,7 @@
 .desk-port{fill:var(--metal-hole)}.desk-tongue{fill:var(--metal-top)}
 .desk-face-ring{fill:none;stroke:var(--carry-2);stroke-opacity:.32}
 .desk-face-edge{fill:none;stroke:var(--carry-2);stroke-opacity:.45;stroke-width:1.2;stroke-linejoin:round}
-.desk-brand{fill:var(--text);font-size:30px;font-weight:800;letter-spacing:0}.desk-brand tspan{fill:var(--carry-text)}
+.desk-brand{fill:var(--text);font-size:30px;font-weight:800;letter-spacing:0}.desk-brand tspan{fill:var(--carry-text)}.desk-brand-pod{font-size:17px;letter-spacing:.04em}
 .desk-ticks{fill:var(--carry-2)}
 .desk-screen{fill:var(--shot-bg)}
 .desk-screen-line{fill:none;stroke:var(--see);stroke-opacity:.35}

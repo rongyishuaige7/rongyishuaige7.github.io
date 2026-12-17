@@ -21,7 +21,7 @@
     "@fontsource-variable/geist": "^5.2.9",
     "astro": "^7.4.1"
   },
-  "description": "Rongyi Studio — personal homepage of an independent developer and founder of Yi盘.",
+  "description": "Rongyi Studio — personal homepage of an independent developer, creator of YIClaude.",
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "playwright-core": "1.61.1",

@@ -7,10 +7,11 @@ const owner = "rongyishuaige7";
 const requestTimeoutMs = 12_000;
 const retryDelaysMs = [500, 1_500];
 
-const npmPackages = ["@rongyi7/dsh-stats"];
+const npmPackages = ["@rongyi7/dsh-stats", "claude-env-check"];
+const npmLanes = { "claude-env-check": "carry" };
 // Only these public repositories may contribute release entries to the update feed.
-const releaseRepos = ["problem-solution-recorder-oss", "ningque", "dsh-stats", "memory-monitor", "tech-mentor-studio", "devflow-recorder", "pet-desktop-tauri", "YI-Hardware-Lab"];
-const releaseLanes = { "YI-Hardware-Lab": "touch" };
+const releaseRepos = ["claude-env-check", "dsh-team-kanban", "dsh-stats", "macos-memory-monitor", "problem-solution-recorder-oss", "ningque", "devflow-recorder", "pet-desktop-tauri", "YI-Hardware-Lab"];
+const releaseLanes = { "claude-env-check": "carry", "YI-Hardware-Lab": "touch" };
 
 const token = process.env.GITHUB_TOKEN;
 const githubHeaders = {
@@ -66,25 +67,30 @@ const downloadFailures = [];
 for (const name of npmPackages) {
   const encoded = name.replace("/", "%2F");
   try {
-    const [doc, downloads] = await Promise.all([
+    const [doc, downloadsResp] = await Promise.all([
       fetchJson(`https://registry.npmjs.org/${encoded}`),
-      fetchJson(`https://api.npmjs.org/downloads/point/last-month/${name}`).catch(() => null)
+      fetch(`https://api.npmjs.org/downloads/point/last-month/${name}`, {
+        headers: { "user-agent": "rongyishuaige7-github-io", accept: "application/json" }
+      }).catch(() => null)
     ]);
+    const downloads = downloadsResp?.ok ? await downloadsResp.json().catch(() => null) : null;
+    const downloadsPending = downloadsResp?.status === 404;
     const summary = summarizeNpmDoc(doc);
     if (!summary) throw new Error(`no dated latest version for ${name}`);
-    if (!Number.isFinite(downloads?.downloads)) downloadFailures.push(name);
+    const hasDownloads = Number.isFinite(downloads?.downloads);
+    if (!hasDownloads && !downloadsPending) downloadFailures.push(name);
     const url = `https://www.npmjs.com/package/${name}`;
     npm[name] = {
       ...summary,
-      downloadsStatus: Number.isFinite(downloads?.downloads) ? "ok" : "unknown",
-      downloadsLastMonth: Number.isFinite(downloads?.downloads) ? downloads.downloads : null,
+      downloadsStatus: hasDownloads ? "ok" : downloadsPending ? "pending" : "unknown",
+      downloadsLastMonth: hasDownloads ? downloads.downloads : null,
       downloadsWindow: downloads?.start && downloads?.end ? { start: downloads.start, end: downloads.end } : null,
       url
     };
     const recent = summary.versionsLast30Days > 0 ? `，近 30 天发布 ${summary.versionsLast30Days} 个版本` : "";
     updates.push({
       date: summary.publishedAt,
-      lane: "see",
+      lane: npmLanes[name] ?? "see",
       type: "NPM",
       title: `${name} ${summary.latest}`,
       text: `npm 上共 ${summary.versionCount} 个版本${recent}。`,

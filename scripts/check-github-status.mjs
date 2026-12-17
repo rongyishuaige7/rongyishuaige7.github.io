@@ -6,9 +6,12 @@ const failures = [];
 const nonGreenSignals = [];
 const now = Date.now();
 const requiredRepositories = [
+  "claude-env-check",
   "yipan-showcase",
   "dsh-stats",
+  "dsh-team-kanban",
   "tech-mentor-studio",
+  "macos-memory-monitor",
   "problem-solution-recorder-oss",
   "ningque",
   "devflow-recorder",
